@@ -46,44 +46,5 @@ centers, most of them in Hyderabad.
 Next.js 15 (App Router), TypeScript, Tailwind CSS, and Recharts. Progress is stored client-side;
 the seeded data layer is written to swap cleanly for Supabase (Postgres + Auth) in production.
 
-## Quick start
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint     # eslint, clean
-```
 
-Staff login: use **Tutor login** with the access code `lai-2026` (change it via `LA_ACCESS_CODE`).
-Edit headline stats in `src/lib/siteStats.ts`. Replace `public/logo.svg` to change the logo
-everywhere.
-
-## Going to production
-
-1. Push this repo to GitHub.
-2. Import it on [Vercel](https://vercel.com) and deploy. Add the env vars from `.env.local.example`.
-3. Buy a domain and connect it in Vercel, then set `NEXT_PUBLIC_SITE_URL`.
-4. For form emails, create a [Resend](https://resend.com) key and set `RESEND_API_KEY` and
-   `LEAD_NOTIFY_EMAIL`. Until then, submissions are logged server-side.
-5. To store real student data, create a Supabase project, run `supabase/schema.sql`, set the
-   `NEXT_PUBLIC_SUPABASE_*` vars, and swap the helpers in `src/lib/queries.ts` (the return shapes
-   already match, so the UI doesn't change).
-6. Before launch: have `/privacy` and `/terms` reviewed (we collect minors' data) and re-verify
-   the helpline numbers.
-
-## Structure
-
-```
-src/
-  app/
-    (public)/   home, tutoring, lessons, classes, learn, lgbtq, impact, mission,
-                join, faq, contact, privacy, terms, progress, login
-    (admin)/    dashboard, insights, students, sessions, analytics, research-scores, exports
-    api/lead/   form submission handler (email-ready)
-    api/track/  first-party analytics ingestion; api/insights serves the dashboard
-  components/   UI, charts, and animation primitives (Reveal, Tilt, CountUp, HeroFX, AnalyticsTracker)
-  lib/          types, seed data, queries, csv, auth, siteStats
-  lib/analytics/  client tracker, event store, aggregation, and seeded demo traffic
-supabase/schema.sql   Postgres schema mirroring the data model
-```
