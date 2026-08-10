@@ -19,7 +19,7 @@ export default function ImpactPage() {
       <div className="text-xs font-semibold uppercase tracking-wider text-brand">Impact</div>
       <h1 className="mt-2 text-3xl font-bold text-ink">Our reach so far.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Free tutoring, in students&apos; own languages, across three learning centers - with most of
+        Free tutoring, in students&apos; own languages, across five learning centers - with most of
         our students in Hyderabad.
       </p>
 

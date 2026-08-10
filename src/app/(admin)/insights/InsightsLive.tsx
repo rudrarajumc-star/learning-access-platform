@@ -45,7 +45,7 @@ function describe(e: AnalyticsEvent): string {
   return LABEL[e.name] ?? e.name;
 }
 
-export default function InsightsLive({ initial }: { initial: AnalyticsEvent[] }) {
+export default function InsightsLive({ initial, demo = false }: { initial: AnalyticsEvent[]; demo?: boolean }) {
   const [events, setEvents] = useState<AnalyticsEvent[]>(initial);
   const [now, setNow] = useState(() => Date.now());
   const [live, setLive] = useState(true);
@@ -60,7 +60,8 @@ export default function InsightsLive({ initial }: { initial: AnalyticsEvent[] })
     let active = true;
     const poll = async () => {
       try {
-        const res = await fetch("/api/insights?days=30", { cache: "no-store" });
+        const url = `/api/insights?days=30${demo ? "&demo=1" : ""}`;
+        const res = await fetch(url, { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
         if (active && data?.insights?.recent) setEvents(data.insights.recent);
@@ -71,7 +72,7 @@ export default function InsightsLive({ initial }: { initial: AnalyticsEvent[] })
       active = false;
       clearInterval(id);
     };
-  }, [live]);
+  }, [live, demo]);
 
   return (
     <div>

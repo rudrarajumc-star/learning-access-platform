@@ -97,4 +97,6 @@ export interface Insights {
   recent: AnalyticsEvent[];
   updatedAt: number;
   hasRealTraffic: boolean;
+  realVisitorCount: number;
+  isDemo: boolean;
 }

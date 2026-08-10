@@ -34,10 +34,10 @@ function topN(counts: Map<string, number>, n: number): Breakdown[] {
     .slice(0, n);
 }
 
-export async function getInsights(days = 30): Promise<Insights> {
+export async function getInsights(days = 30, includeDemo = false): Promise<Insights> {
   const from = Date.now() - days * DAY;
   const real = (await readSince(from)).filter((e) => e.device !== "bot");
-  const demo = demoEvents(days);
+  const demo = includeDemo ? demoEvents(days) : [];
   const events = demo
     .concat(real)
     .filter((e) => e.ts >= from)
@@ -174,6 +174,8 @@ export async function getInsights(days = 30): Promise<Insights> {
     funnel,
     recent,
     updatedAt: Date.now(),
-    hasRealTraffic: real.length >= 25,
+    hasRealTraffic: real.length > 0,
+    realVisitorCount: new Set(real.map((e) => e.vid)).size,
+    isDemo: includeDemo,
   };
 }

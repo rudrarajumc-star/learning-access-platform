@@ -10,7 +10,9 @@ export async function GET(req: Request) {
   if (store.get(SESSION_COOKIE)?.value !== SESSION_VALUE) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
-  const days = Number(new URL(req.url).searchParams.get("days")) || 30;
-  const insights = await getInsights(Math.min(90, Math.max(7, days)));
+  const url = new URL(req.url);
+  const days = Number(url.searchParams.get("days")) || 30;
+  const includeDemo = url.searchParams.get("demo") === "1";
+  const insights = await getInsights(Math.min(90, Math.max(7, days)), includeDemo);
   return NextResponse.json({ ok: true, insights });
 }

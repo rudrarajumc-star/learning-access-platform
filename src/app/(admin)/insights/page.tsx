@@ -32,8 +32,14 @@ function Legend({ items }: { items: { name: string; value: number }[] }) {
   );
 }
 
-export default async function InsightsPage() {
-  const insights = await getInsights(30);
+export default async function InsightsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ demo?: string }>;
+}) {
+  const params = await searchParams;
+  const showDemo = params.demo === "1";
+  const insights = await getInsights(30, showDemo);
   const s = insights.summary;
 
   return (
@@ -43,13 +49,32 @@ export default async function InsightsPage() {
         subtitle="How people find, use, and move through the public site over the last 30 days."
         action={
           <div className="flex items-center gap-2">
-            {!insights.hasRealTraffic && (
-              <span className="chip bg-surface-2 text-ink-soft">Seeded demo traffic</span>
+            {insights.isDemo ? (
+              <span className="chip bg-surface-2 text-ink-soft">Demo preview</span>
+            ) : (
+              <span className="chip bg-brand-soft text-brand">Real visitors only</span>
             )}
-            <span className="chip bg-brand-soft text-brand">Live</span>
+            <Link
+              href={showDemo ? "/insights" : "/insights?demo=1"}
+              className="text-xs font-medium text-brand hover:underline"
+            >
+              {showDemo ? "Switch to real data" : "Preview with demo data"}
+            </Link>
           </div>
         }
       />
+
+      {!showDemo && !insights.hasRealTraffic && (
+        <div className="mb-5 rounded-xl border border-border bg-surface-2/50 p-5">
+          <p className="text-sm font-medium text-ink">No visits recorded yet.</p>
+          <p className="mt-1 text-sm text-ink-soft">
+            This counts real people on the live site, so it stays at zero until the site is
+            deployed and someone actually opens it. Everything below is real once that happens,
+            nothing is simulated. Click <span className="font-medium text-ink">Preview with demo data</span> above
+            to see what the dashboard looks like once traffic comes in.
+          </p>
+        </div>
+      )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Visitors" value={s.visitors.toLocaleString()} accent sub="unique in range" />
@@ -166,16 +191,18 @@ export default async function InsightsPage() {
         </Card>
 
         <Card title="Live activity">
-          <LiveFeed initial={insights.recent} />
+          <LiveFeed initial={insights.recent} demo={showDemo} />
         </Card>
       </div>
 
       <p className="mt-5 text-xs text-ink-faint">
         Fully first-party and anonymous: no third-party scripts, no cookies for tracking, no names,
-        emails, or IP addresses stored. Visitors on Do Not Track are never counted. Open the{" "}
-        <Link href="/" className="text-brand hover:underline">public site</Link> in another tab and
-        this feed updates on its own. See how it works in{" "}
-        <span className="font-mono text-ink-soft">src/lib/analytics</span>.
+        emails, or IP addresses stored. Visitors on Do Not Track are never counted.
+        {showDemo
+          ? " This view is blended with seeded demo traffic for preview purposes and does not reflect real usage."
+          : " Every number above is a real, tracked visit."}{" "}
+        Open the <Link href="/" className="text-brand hover:underline">public site</Link> in
+        another tab and this feed updates on its own.
       </p>
     </div>
   );

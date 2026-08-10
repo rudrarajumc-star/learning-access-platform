@@ -57,7 +57,7 @@ export default function Home() {
             <span className="text-gradient">multilingual students</span>, and proves it works.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft fade-up">
-            We run free tutoring across three learning centers and keep track of what actually
+            We run free tutoring across five learning centers and keep track of what actually
             helps: who showed up, what they struggled with, and whether their scores moved. This
             site is the system we use to do that.
           </p>

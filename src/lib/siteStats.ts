@@ -1,11 +1,13 @@
 export const SITE_STATS = {
-  studentsTutored: 114,
-  tutoringHours: 1000,
+  studentsTutored: 250,
+  tutoringHours: 1300,
   tutors: 6,
-  centers: 3,
+  centers: 5,
   byCenter: [
-    { city: "Hyderabad", students: 72 },
-    { city: "Poduru", students: 24 },
-    { city: "Bhimavaram", students: 18 },
+    { city: "Hyderabad", students: 160 },
+    { city: "Poduru", students: 40 },
+    { city: "Bhimavaram", students: 30 },
+    { city: "Center 4", students: 12 },
+    { city: "Center 5", students: 8 },
   ],
 };
