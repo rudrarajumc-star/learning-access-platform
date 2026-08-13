@@ -11,8 +11,6 @@ into once I wanted to answer one question honestly: is this helping?
 **Reach so far:** 250+ students tutored, 1,300+ tutoring hours, 6 volunteer tutors, 5 learning
 centers, most of them in Hyderabad.
 
-
-
 ## What's inside
 
 **For students and families (public)**
@@ -31,7 +29,9 @@ centers, most of them in Hyderabad.
 - A **site analytics** dashboard powered by its own first-party tracker: visitors, page views,
   average visit length, traffic sources, devices, top countries, a live activity feed, and a
   visit-to-tutor-request funnel. No cookies for tracking, no third-party scripts, and no names,
-  emails, or IP addresses are ever stored. Do Not Track is honored.
+  emails, or IP addresses are ever stored. Do Not Track is honored. Needs a Redis database (add
+  one from Vercel's Storage tab) to actually keep data once deployed; runs on a local file with
+  zero setup while developing.
 
 **Under the hood**
 - Fully responsive with a real mobile menu, keyboard-accessible (skip link, focus rings),
@@ -43,6 +43,4 @@ centers, most of them in Hyderabad.
 
 Next.js 15 (App Router), TypeScript, Tailwind CSS, and Recharts. Progress is stored client-side;
 the seeded data layer is written to swap cleanly for Supabase (Postgres + Auth) in production.
-
-
 
