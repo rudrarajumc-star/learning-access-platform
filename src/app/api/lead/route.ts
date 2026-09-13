@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   console.log("[lead]", summary);
 
   const apiKey = process.env.RESEND_API_KEY;
-  const notify = process.env.LEAD_NOTIFY_EMAIL;
+  const notify = process.env.LEAD_NOTIFY_EMAIL || "rudrarajumc@gmail.com";
   if (apiKey && notify) {
     try {
       const res = await fetch("https://api.resend.com/emails", {

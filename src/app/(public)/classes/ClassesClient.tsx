@@ -115,7 +115,7 @@ export default function ClassesClient() {
                     <div className="relative mt-4 flex flex-1 items-end justify-between border-t border-border pt-3">
                       <span className="text-xs text-ink-faint">{c.seats}</span>
                       <Link
-                        href="/tutoring"
+                        href={`/tutoring?class=${encodeURIComponent(c.title)}&day=${encodeURIComponent(c.day)}&time=${encodeURIComponent(c.time)}`}
                         className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition-transform hover:scale-105"
                         style={{ background: c.color }}
                       >
