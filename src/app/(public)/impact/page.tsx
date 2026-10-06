@@ -2,13 +2,14 @@ import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - students tutored, hours taught, tutors, and centers.",
+  description: "Our reach so far - learners enrolled, sessions, learner hours, tutors, and centers.",
 };
 
 export default function ImpactPage() {
   const stats = [
-    { value: `${SITE_STATS.studentsTutored}+`, label: "students tutored" },
-    { value: `${SITE_STATS.tutoringHours.toLocaleString()}+`, label: "tutoring hours" },
+    { value: SITE_STATS.enrolled.toLocaleString(), label: "learners enrolled" },
+    { value: SITE_STATS.sessions.toLocaleString(), label: "sessions" },
+    { value: SITE_STATS.learnerHours.toLocaleString(), label: "learner hours" },
     { value: SITE_STATS.tutors, label: "volunteer tutors" },
     { value: SITE_STATS.centers, label: "learning centers" },
   ];
@@ -23,7 +24,7 @@ export default function ImpactPage() {
         our students in Hyderabad.
       </p>
 
-      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-5">
         {stats.map((s) => (
           <div key={s.label} className="card p-6 text-center">
             <div className="text-3xl font-bold text-brand">{s.value}</div>

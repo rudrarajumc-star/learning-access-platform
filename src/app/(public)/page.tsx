@@ -14,9 +14,9 @@ export default function Home() {
   ];
 
   const impact = [
-    { n: SITE_STATS.studentsTutored, suffix: "+", label: "students tutored" },
-    { n: SITE_STATS.tutors, suffix: "", label: "volunteer tutors" },
-    { n: SITE_STATS.tutoringHours, suffix: "+", label: "tutoring hours" },
+    { n: SITE_STATS.enrolled, suffix: "", label: "learners enrolled" },
+    { n: SITE_STATS.sessions, suffix: "", label: "sessions" },
+    { n: SITE_STATS.learnerHours, suffix: "", label: "learner hours" },
     { n: SITE_STATS.centers, suffix: "", label: "learning centers" },
   ];
 
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-center">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-soft fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-good" />
-            {SITE_STATS.studentsTutored}+ students tutored across {SITE_STATS.centers} centers
+            {SITE_STATS.enrolled} learners enrolled across {SITE_STATS.centers} centers
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight2 text-ink sm:text-[3.4rem] fade-up">
             Tutoring that reaches{" "}
