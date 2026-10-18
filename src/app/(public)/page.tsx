@@ -14,10 +14,10 @@ export default function Home() {
   ];
 
   const impact = [
-    { n: SITE_STATS.enrolled, suffix: "", label: "learners enrolled" },
-    { n: SITE_STATS.sessions, suffix: "", label: "sessions" },
-    { n: SITE_STATS.learnerHours, suffix: "", label: "learner hours" },
-    { n: SITE_STATS.centers, suffix: "", label: "learning centers" },
+    { n: SITE_STATS.enrolled, suffix: "", decimals: 0, label: "learners enrolled" },
+    { n: SITE_STATS.sessions, suffix: "", decimals: 0, label: "sessions delivered" },
+    { n: SITE_STATS.learnerHours, suffix: "", decimals: 0, label: "learner hours" },
+    { n: SITE_STATS.attendanceRate, suffix: "%", decimals: 1, label: "attendance rate" },
   ];
 
   const tools = [
@@ -50,14 +50,14 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-center">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-soft fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-good" />
-            {SITE_STATS.enrolled} learners enrolled across {SITE_STATS.centers} centers
+            {SITE_STATS.enrolled} learners enrolled across {SITE_STATS.locations} locations
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight2 text-ink sm:text-[3.4rem] fade-up">
             Tutoring that reaches{" "}
             <span className="text-gradient">multilingual students</span>, and proves it works.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft fade-up">
-            We run free tutoring across five learning centers and keep track of what actually
+            We run free tutoring across four locations and keep track of what actually
             helps: who showed up, what they struggled with, and whether their scores moved. This
             site is the system we use to do that.
           </p>
@@ -83,7 +83,7 @@ export default function Home() {
               {impact.map((m) => (
                 <div key={m.label} className="rounded-lg border border-border bg-surface-2/40 p-3">
                   <div className="text-2xl font-semibold text-ink">
-                    <CountUp value={m.n} suffix={m.suffix} />
+                    <CountUp value={m.n} suffix={m.suffix} decimals={m.decimals} />
                   </div>
                   <div className="text-[11px] text-ink-faint">{m.label}</div>
                 </div>
