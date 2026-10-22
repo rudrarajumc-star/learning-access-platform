@@ -2,22 +2,22 @@ import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - learners enrolled, sessions delivered, hours, and attendance.",
+  description: "Our reach so far - students, sessions delivered, hours, and attendance.",
 };
+
+const decimals = (n: number) =>
+  n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function ImpactPage() {
   const stats = [
-    { value: SITE_STATS.enrolled.toLocaleString(), label: "Learners enrolled" },
-    { value: SITE_STATS.activated.toLocaleString(), label: "Learners activated" },
+    { value: SITE_STATS.signedUp.toLocaleString(), label: "Students signed up" },
+    { value: SITE_STATS.attended.toLocaleString(), label: "Students who came" },
     { value: SITE_STATS.activeLast28Days.toLocaleString(), label: "Active in last 28 days" },
     { value: SITE_STATS.sessions.toLocaleString(), label: "Sessions delivered" },
-    {
-      value: SITE_STATS.tutorHours.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
-      label: "Tutor hours",
-    },
-    { value: SITE_STATS.learnerHours.toLocaleString(), label: "Learner hours" },
+    { value: decimals(SITE_STATS.tutorHours), label: "Tutor hours" },
+    { value: decimals(SITE_STATS.studentHours), label: "Student hours" },
     { value: `${SITE_STATS.attendanceRate}%`, label: "Attendance rate" },
-    { value: SITE_STATS.locations, label: "Locations served" },
+    { value: SITE_STATS.towns, label: "Towns" },
   ];
 
   return (
@@ -25,7 +25,7 @@ export default function ImpactPage() {
       <div className="text-xs font-semibold uppercase tracking-wider text-brand">Impact</div>
       <h1 className="mt-2 text-3xl font-bold text-ink">Our reach so far.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Free tutoring, in students&apos; own languages, across four locations - with most of our
+        Free tutoring, in students&apos; own languages, across four towns - with most of our
         students in Hyderabad.
       </p>
 

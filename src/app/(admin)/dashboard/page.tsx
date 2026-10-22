@@ -20,7 +20,7 @@ export default function DashboardPage() {
     <div>
       <PageHeader
         title="Dashboard"
-        subtitle="Where things stand right now across all four locations."
+        subtitle="Where things stand right now across all four towns."
         action={
           <div className="flex gap-2">
             <Link href="/exports" className="btn-ghost">

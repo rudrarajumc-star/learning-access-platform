@@ -14,9 +14,9 @@ export default function Home() {
   ];
 
   const impact = [
-    { n: SITE_STATS.enrolled, suffix: "", decimals: 0, label: "learners enrolled" },
+    { n: SITE_STATS.signedUp, suffix: "", decimals: 0, label: "students signed up" },
     { n: SITE_STATS.sessions, suffix: "", decimals: 0, label: "sessions delivered" },
-    { n: SITE_STATS.learnerHours, suffix: "", decimals: 0, label: "learner hours" },
+    { n: SITE_STATS.studentHours, suffix: "", decimals: 0, label: "student hours" },
     { n: SITE_STATS.attendanceRate, suffix: "%", decimals: 1, label: "attendance rate" },
   ];
 
@@ -50,14 +50,14 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-center">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-soft fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-good" />
-            {SITE_STATS.enrolled} learners enrolled across {SITE_STATS.locations} locations
+            {SITE_STATS.signedUp} students signed up across {SITE_STATS.towns} towns
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight2 text-ink sm:text-[3.4rem] fade-up">
             Tutoring that reaches{" "}
             <span className="text-gradient">multilingual students</span>, and proves it works.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-soft fade-up">
-            We run free tutoring across four locations and keep track of what actually
+            We run free tutoring across four towns and keep track of what actually
             helps: who showed up, what they struggled with, and whether their scores moved. This
             site is the system we use to do that.
           </p>

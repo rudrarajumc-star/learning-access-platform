@@ -8,8 +8,8 @@ we're helping and whether it's actually working.
 It started as a spreadsheet of every kid I tutored. It got messy fast. This is what it turned
 into once I wanted to answer one question honestly: is this helping?
 
-**Reach so far:** 420 learners enrolled (334 activated), 1,682 sessions, 2,883.8 tutor hours,
-6,367 learner hours, 80.7% attendance, across 4 locations, most of them in Hyderabad.
+**Reach so far:** 477 students signed up (361 came), 1,302 sessions, 2,461.48 tutor hours,
+5,528.21 student hours, 73.5% attendance, across 4 towns, most of them in Hyderabad.
 
 ## What's inside
 
