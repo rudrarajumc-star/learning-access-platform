@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_STATS } from "@/lib/siteStats";
+import { SITE_STATS, shown } from "@/lib/siteStats";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
 import Tilt from "@/components/Tilt";
@@ -14,10 +14,10 @@ export default function Home() {
   ];
 
   const impact = [
-    { n: SITE_STATS.signedUp, suffix: "", decimals: 0, label: "students signed up" },
-    { n: SITE_STATS.sessions, suffix: "", decimals: 0, label: "sessions delivered" },
-    { n: SITE_STATS.studentHours, suffix: "", decimals: 0, label: "student hours" },
-    { n: SITE_STATS.attendanceRate, suffix: "%", decimals: 1, label: "attendance rate" },
+    { n: shown.signedUp, prefix: "~", suffix: "", decimals: 0, label: "students signed up" },
+    { n: shown.sessions, prefix: "~", suffix: "", decimals: 0, label: "sessions delivered" },
+    { n: shown.studentHours, prefix: "", suffix: "+", decimals: 0, label: "student hours" },
+    { n: shown.attendance, prefix: "", suffix: "%", decimals: 1, label: "attendance rate" },
   ];
 
   const tools = [
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-center">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-soft fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-good" />
-            {SITE_STATS.signedUp} students signed up across {SITE_STATS.towns} towns
+            About {shown.signedUp} students signed up across {SITE_STATS.towns} towns
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight2 text-ink sm:text-[3.4rem] fade-up">
             Tutoring that reaches{" "}
@@ -83,7 +83,7 @@ export default function Home() {
               {impact.map((m) => (
                 <div key={m.label} className="rounded-lg border border-border bg-surface-2/40 p-3">
                   <div className="text-2xl font-semibold text-ink">
-                    <CountUp value={m.n} suffix={m.suffix} decimals={m.decimals} />
+                    <CountUp value={m.n} prefix={m.prefix} suffix={m.suffix} decimals={m.decimals} />
                   </div>
                   <div className="text-[11px] text-ink-faint">{m.label}</div>
                 </div>

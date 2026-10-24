@@ -1,23 +1,16 @@
-import { SITE_STATS } from "@/lib/siteStats";
+import { SITE_STATS, shown } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - students, sessions delivered, hours, and attendance.",
+  description: "Our reach so far - students, sessions delivered, student hours, and attendance.",
 };
-
-const decimals = (n: number) =>
-  n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function ImpactPage() {
   const stats = [
-    { value: SITE_STATS.signedUp.toLocaleString(), label: "Students signed up" },
-    { value: SITE_STATS.attended.toLocaleString(), label: "Students who came" },
-    { value: SITE_STATS.activeLast28Days.toLocaleString(), label: "Active in last 28 days" },
-    { value: SITE_STATS.sessions.toLocaleString(), label: "Sessions delivered" },
-    { value: decimals(SITE_STATS.tutorHours), label: "Tutor hours" },
-    { value: decimals(SITE_STATS.studentHours), label: "Student hours" },
-    { value: `${SITE_STATS.attendanceRate}%`, label: "Attendance rate" },
-    { value: SITE_STATS.towns, label: "Towns" },
+    { value: `~${shown.signedUp.toLocaleString()}`, label: "Students signed up" },
+    { value: `~${shown.sessions.toLocaleString()}`, label: "Sessions delivered" },
+    { value: `${shown.studentHours.toLocaleString()}+`, label: "Student hours" },
+    { value: `${shown.attendance}%`, label: "Attendance rate" },
   ];
 
   return (
@@ -25,8 +18,8 @@ export default function ImpactPage() {
       <div className="text-xs font-semibold uppercase tracking-wider text-brand">Impact</div>
       <h1 className="mt-2 text-3xl font-bold text-ink">Our reach so far.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-        Free tutoring, in students&apos; own languages, across four towns - with most of our
-        students in Hyderabad.
+        Free tutoring, in students&apos; own languages, across {SITE_STATS.towns} towns - with most
+        of our students in Hyderabad.
       </p>
 
       <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
