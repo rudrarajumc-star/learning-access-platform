@@ -2,7 +2,7 @@ import { SITE_STATS, shown } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - students, sessions delivered, student hours, and attendance.",
+  description: "Our reach so far - students, sessions delivered, student hours, and towns.",
 };
 
 export default function ImpactPage() {
@@ -10,7 +10,7 @@ export default function ImpactPage() {
     { value: `~${shown.signedUp.toLocaleString()}`, label: "Students signed up" },
     { value: `~${shown.sessions.toLocaleString()}`, label: "Sessions delivered" },
     { value: `${shown.studentHours.toLocaleString()}+`, label: "Student hours" },
-    { value: `${shown.attendance}%`, label: "Attendance rate" },
+    { value: SITE_STATS.towns, label: "Towns" },
   ];
 
   return (

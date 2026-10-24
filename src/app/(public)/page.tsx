@@ -17,7 +17,7 @@ export default function Home() {
     { n: shown.signedUp, prefix: "~", suffix: "", decimals: 0, label: "students signed up" },
     { n: shown.sessions, prefix: "~", suffix: "", decimals: 0, label: "sessions delivered" },
     { n: shown.studentHours, prefix: "", suffix: "+", decimals: 0, label: "student hours" },
-    { n: shown.attendance, prefix: "", suffix: "%", decimals: 1, label: "attendance rate" },
+    { n: SITE_STATS.towns, prefix: "", suffix: "", decimals: 0, label: "towns" },
   ];
 
   const tools = [
