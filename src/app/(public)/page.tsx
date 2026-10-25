@@ -8,7 +8,7 @@ import HeroFX from "@/components/HeroFX";
 export default function Home() {
   const paths = [
     { href: "/tutoring", tag: "For students", title: "Get free tutoring", body: "Math and reading, one-on-one, in the language that's easiest for you. No cost.", cta: "Request a tutor" },
-    { href: "/classes", tag: "Live & free", title: "Join a class", body: "Small group classes every weekday. Reserve a seat and show up.", cta: "See the schedule" },
+    { href: "/classes", tag: "Watch anytime", title: "Free video lessons", body: "Short lessons from our own tutors in math, reading, and English. Watch whenever you want.", cta: "Watch videos" },
     { href: "/lgbtq", tag: "Support", title: "LGBTQ+ youth", body: "Learn as yourself. Your name and pronouns respected, help here if you need it.", cta: "See support" },
     { href: "/join", tag: "For volunteers", title: "Become a tutor", body: "An hour a week changes things for a kid who's falling behind. We'll match you.", cta: "Sign up to tutor" },
   ];

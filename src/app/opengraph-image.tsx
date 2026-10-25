@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Learning Access Initiative - free tutoring, lessons & classes";
+export const alt = "Learning Access Initiative - free tutoring, lessons & videos";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
             Free tutoring, lessons
           </div>
           <div style={{ fontSize: "68px", fontWeight: 800, color: "#2d66f5", lineHeight: 1.05, letterSpacing: "-2px" }}>
-            &amp; classes that work.
+            &amp; videos that work.
           </div>
           <div style={{ marginTop: "24px", fontSize: "30px", color: "#475064" }}>
             For multilingual students. In your language. No cost.
@@ -53,7 +53,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", gap: "12px" }}>
-          {["Free tutoring", "English & math lessons", "Live classes", "Learn hub"].map((t) => (
+          {["Free tutoring", "English & math lessons", "Video lessons", "Learn hub"].map((t) => (
             <div
               key={t}
               style={{

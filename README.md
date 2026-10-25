@@ -1,6 +1,6 @@
 # Learning Access Initiative
 
-Free tutoring, live classes, and a full self-study curriculum for multilingual students who
+Free tutoring, video lessons, and a full self-study curriculum for multilingual students who
 can't get help anywhere else. This is the whole thing: the public website families use to sign
 up, the in-app lessons students learn from, and the private platform our tutors use to track who
 we're helping and whether it's actually working.
@@ -14,7 +14,7 @@ across 4 towns, most of them in Hyderabad.
 ## What's inside
 
 **For students and families (public)**
-- **Request a tutor** and **live class** schedule, free, in the language spoken at home.
+- **Request a tutor**, free, in the language spoken at home, plus a **Videos** page of lessons from our tutors.
 - **Lessons** you can work through in the browser across five subjects: English grammar
   (Wren & Martin style), and NCERT-aligned math, science, social studies, and beginner coding
   by age group. Every topic has a worked example and practice, English and coding lessons end

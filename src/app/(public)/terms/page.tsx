@@ -14,7 +14,7 @@ export default function TermsPage() {
 
       <div className="mt-8 space-y-7 text-ink-soft">
         <Section title="Using our services">
-          The Learning Access Initiative offers free tutoring, classes, and learning resources. By
+          The Learning Access Initiative offers free tutoring, video lessons, and learning resources. By
           using this site or our services, you agree to these terms.
         </Section>
         <Section title="No cost, no guarantees">
@@ -24,11 +24,11 @@ export default function TermsPage() {
         <Section title="Students and parents">
           If a student is a minor, a parent or guardian should sign them up or consent to their
           participation. Parents and guardians are responsible for supervising a child&apos;s use of
-          online classes and outside resources.
+          online tutoring, videos, and outside resources.
         </Section>
         <Section title="Be respectful">
           Tutoring works because everyone is kind and safe. Harassment, discrimination, or misuse of
-          our services or classes isn&apos;t allowed, and we may end participation to keep everyone
+          our services isn&apos;t allowed, and we may end participation to keep everyone
           safe.
         </Section>
         <Section title="Volunteers">

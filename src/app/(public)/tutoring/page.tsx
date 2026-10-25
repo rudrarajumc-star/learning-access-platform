@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import RequestForm from "./RequestForm";
 
 export const metadata = {
@@ -6,14 +5,7 @@ export const metadata = {
   description: "Free one-on-one tutoring in math and reading, in the language that's easiest for you. Request a tutor - no cost.",
 };
 
-export default async function TutoringPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ class?: string }>;
-}) {
-  const params = await searchParams;
-  const formTitle = params.class ? `Reserve your seat in ${params.class}` : "Request a tutor";
-
+export default function TutoringPage() {
   const forWho = [
     "You can't afford a private tutor and don't want to fall further behind.",
     "You're learning in English when it isn't the language you grew up speaking.",
@@ -73,10 +65,8 @@ export default async function TutoringPage({
           </div>
 
           <div>
-            <h2 className="mb-4 text-xl font-semibold text-ink">{formTitle}</h2>
-            <Suspense fallback={<div className="card h-96 animate-pulse p-6" />}>
-              <RequestForm />
-            </Suspense>
+            <h2 className="mb-4 text-xl font-semibold text-ink">Request a tutor</h2>
+            <RequestForm />
           </div>
         </div>
       </section>

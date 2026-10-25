@@ -1,9 +1,10 @@
 import Link from "next/link";
-import ClassesClient from "./ClassesClient";
+import VideoGallery from "./VideoGallery";
+import { VIDEOS } from "@/lib/videos";
 
 export const metadata = {
-  title: "Free Classes",
-  description: "Live, free small-group classes every week - math, reading, and English. Reserve a seat.",
+  title: "Free Videos",
+  description: "Free video lessons in math, reading, and English, made by our tutors. Watch anytime.",
 };
 
 export default function ClassesPage() {
@@ -15,20 +16,20 @@ export default function ClassesPage() {
         <div className="relative mx-auto max-w-5xl px-5 py-16">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand">
             <span className="live-dot inline-block h-2 w-2 rounded-full bg-brand" />
-            Live & free
+            Watch anytime
           </div>
           <h1 className="mt-3 max-w-2xl text-3xl font-extrabold leading-[1.08] tracking-tight2 text-ink sm:text-4xl">
-            Small group classes, every week. Always free.
+            Free video lessons. Watch anytime.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Can&apos;t do one-on-one? Hop into a live online class. A few students, one tutor, and
-            plenty of room to ask questions. Reserve a seat and we&apos;ll send you the link.
+            Short lessons from our own tutors in math, reading, and English. Pause, rewind, and
+            rewatch as many times as you need. No sign-up, no cost.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-12">
-        <ClassesClient />
+        <VideoGallery videos={VIDEOS} />
 
         <div className="mt-12 rounded-2xl border border-border bg-surface p-8 text-center">
           <h2 className="text-xl font-bold text-ink">Prefer one-on-one?</h2>

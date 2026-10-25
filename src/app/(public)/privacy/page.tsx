@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 
       <div className="prose-lap mt-8 space-y-7 text-ink-soft">
         <Section title="Who we are">
-          The Learning Access Initiative provides free tutoring, classes, and learning resources for
+          The Learning Access Initiative provides free tutoring, video lessons, and learning resources for
           students, including students learning in a second language. This policy explains what
           information we collect and how we handle it.
         </Section>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         </Section>
 
         <Section title="How we use information">
-          To match students with tutors, run sessions and classes, measure whether our help is
+          To match students with tutors, run tutoring sessions, measure whether our help is
           working, and reply to you. That&apos;s it.
         </Section>
 

@@ -15,11 +15,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://learningaccessiniti
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Learning Access Initiative - Free tutoring, lessons & classes",
+    default: "Learning Access Initiative - Free tutoring, lessons & videos",
     template: "%s · Learning Access Initiative",
   },
   description:
-    "Free tutoring, live classes, English & math lessons, and learning resources for multilingual students - plus the system we use to measure whether it's working.",
+    "Free tutoring, free video lessons, in-app English & math lessons, and learning resources for multilingual students - plus the system we use to measure whether it's working.",
   keywords: [
     "free tutoring",
     "English grammar lessons",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Learning Access Initiative",
-    title: "Free tutoring, lessons & classes for multilingual students",
+    title: "Free tutoring, lessons & videos for multilingual students",
     description:
-      "Free, in your language, and built to prove it works. Tutoring, live classes, English & math lessons, and resources.",
+      "Free, in your language, and built to prove it works. Tutoring, video lessons, in-app English & math lessons, and resources.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Learning Access Initiative",
-    description: "Free tutoring, lessons & classes for multilingual students.",
+    description: "Free tutoring, lessons & videos for multilingual students.",
   },
 };
 
@@ -50,7 +50,7 @@ const orgJsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/logo.svg`,
   description:
-    "Free tutoring, live classes, and lessons in English, math, science, social studies, and coding for multilingual students.",
+    "Free tutoring, free video lessons, and in-app lessons in English, math, science, social studies, and coding for multilingual students.",
   email: "hello@learningaccessinitiative.org",
   areaServed: "India",
   sameAs: [],

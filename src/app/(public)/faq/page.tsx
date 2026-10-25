@@ -2,13 +2,13 @@ import Link from "next/link";
 
 export const metadata = {
   title: "FAQ",
-  description: "Common questions about our free tutoring, classes, lessons, and how to join.",
+  description: "Common questions about our free tutoring, videos, lessons, and how to join.",
 };
 
 const FAQS = [
   {
     q: "Is the tutoring really free?",
-    a: "Yes. Tutoring, live classes, lessons, and every resource on this site are free. There is no trial, no premium tier, and no catch. We are a volunteer-run initiative.",
+    a: "Yes. Tutoring, video lessons, lessons, and every resource on this site are free. There is no trial, no premium tier, and no catch. We are a volunteer-run initiative.",
   },
   {
     q: "Who can sign up?",
@@ -23,8 +23,8 @@ const FAQS = [
     a: "Math and reading/English are our core subjects for one-on-one tutoring. The Lessons section on this site also covers science, social studies, and beginner coding you can work through on your own.",
   },
   {
-    q: "How do online classes work?",
-    a: "Reserve a seat from the Classes page and we send you a video call link. Classes are small groups with one tutor, once a week, and free.",
+    q: "Where are the videos?",
+    a: "Open the Videos page and press play on any lesson. There is nothing to sign up for, and every video is free.",
   },
   {
     q: "How do you protect students' privacy?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "I'm outside India. Can I still join?",
-    a: "Yes. Classes and tutoring happen online, and the lessons on this site work anywhere. Time zones can be tricky, so mention where you are when you sign up.",
+    a: "Yes. Tutoring happens online, and the videos and lessons on this site work anywhere. Time zones can be tricky, so mention where you are when you sign up.",
   },
 ];
 
