@@ -11,12 +11,12 @@ const nav = [
   { href: "/classes", label: "Videos" },
   { href: "/learn", label: "Learn" },
   { href: "/lgbtq", label: "LGBTQ+ Support" },
+  { href: "/impact", label: "Impact" },
   { href: "/join", label: "Volunteer" },
 ];
 
 const footerNav = [
   ...nav,
-  { href: "/impact", label: "Impact" },
   { href: "/mission", label: "Mission" },
 ];
 
