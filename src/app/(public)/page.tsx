@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_STATS, shown } from "@/lib/siteStats";
+import { SITE_STATS } from "@/lib/siteStats";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
 import Tilt from "@/components/Tilt";
@@ -14,10 +14,10 @@ export default function Home() {
   ];
 
   const impact = [
-    { n: shown.signedUp, prefix: "~", suffix: "", decimals: 0, label: "students signed up" },
-    { n: shown.sessions, prefix: "~", suffix: "", decimals: 0, label: "sessions delivered" },
-    { n: shown.studentHours, prefix: "", suffix: "+", decimals: 0, label: "student hours" },
-    { n: SITE_STATS.towns, prefix: "", suffix: "", decimals: 0, label: "towns" },
+    { n: SITE_STATS.signedUp, prefix: "", suffix: "", decimals: 0, label: "students signed up" },
+    { n: SITE_STATS.attended, prefix: "", suffix: "", decimals: 0, label: "students attended" },
+    { n: SITE_STATS.sessions, prefix: "", suffix: "+", decimals: 0, label: "sessions delivered" },
+    { n: SITE_STATS.studentHours, prefix: "", suffix: "+", decimals: 0, label: "student hours" },
   ];
 
   const tools = [
@@ -50,7 +50,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-6xl px-5 py-24 text-center">
           <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-ink-soft fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-good" />
-            About {shown.signedUp} students signed up across {SITE_STATS.towns} towns
+            {SITE_STATS.signedUp} students signed up across {SITE_STATS.towns} towns
           </div>
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight2 text-ink sm:text-[3.4rem] fade-up">
             Tutoring that reaches{" "}
@@ -246,18 +246,18 @@ export default function Home() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {[
             {
-              quote: "I used to skip math homework because I did not understand the English in the word problems. My tutor explains in Telugu first, then English. Now I finish it myself.",
-              who: "Student, Grade 6",
-              where: "Hyderabad",
+              quote: "I tried to convince my son about using online videos but he would never focus. After my brother signed him up to this, he actually started focusing.",
+              who: "Parent of a 5th grade student",
+              where: "Bhimavaram",
             },
             {
-              quote: "My daughter waited all week for her Thursday class. Her reading has gone from letters to full storybooks this year.",
-              who: "Parent of a Grade 3 student",
-              where: "Poduru",
+              quote: "I love the fact that he is so punctual.",
+              who: "Parent of a 1st grade student",
+              where: "",
             },
             {
-              quote: "One hour a week is nothing on my calendar, but watching my student go from hating fractions to teaching them to her brother? That is everything.",
-              who: "Volunteer tutor",
+              quote: "Rudra Bhai is one of the nicest teachers I've ever had.",
+              who: "Student, 2nd grade",
               where: "Online",
             },
           ].map((t, i) => (
@@ -266,14 +266,16 @@ export default function Home() {
                 <div className="text-2xl text-brand">&ldquo;</div>
                 <blockquote className="flex-1 text-sm leading-relaxed text-ink">{t.quote}</blockquote>
                 <figcaption className="mt-4 border-t border-border pt-3 text-xs text-ink-faint">
-                  <span className="font-semibold text-ink-soft">{t.who}</span> · {t.where}
+                  <span className="font-semibold text-ink-soft">{t.who}</span>
+                  {t.where ? ` · ${t.where}` : ""}
+                  <span className="mt-0.5 block">Translated from Telugu</span>
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
         <p className="mt-4 text-center text-xs text-ink-faint">
-          Shared with permission. We leave out names to protect students&apos; privacy.
+          These quotes were translated into English from Telugu. We leave out names to protect students&apos; privacy.
         </p>
       </section>
 

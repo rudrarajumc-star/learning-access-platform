@@ -1,15 +1,17 @@
-import { SITE_STATS, shown } from "@/lib/siteStats";
+import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - students, sessions delivered, student hours, and towns.",
+  description: "Our reach so far - students, sessions delivered, tutor and student hours, and towns.",
 };
 
 export default function ImpactPage() {
   const stats = [
-    { value: `~${shown.signedUp.toLocaleString()}`, label: "Students signed up" },
-    { value: `~${shown.sessions.toLocaleString()}`, label: "Sessions delivered" },
-    { value: `${shown.studentHours.toLocaleString()}+`, label: "Student hours" },
+    { value: SITE_STATS.signedUp.toLocaleString(), label: "Students signed up" },
+    { value: SITE_STATS.attended.toLocaleString(), label: "Students who attended" },
+    { value: `${SITE_STATS.sessions.toLocaleString()}+`, label: "Sessions delivered" },
+    { value: SITE_STATS.tutorHours.toLocaleString(), label: "Tutor hours" },
+    { value: `${SITE_STATS.studentHours.toLocaleString()}+`, label: "Student hours" },
     { value: SITE_STATS.towns, label: "Towns" },
   ];
 
@@ -22,7 +24,7 @@ export default function ImpactPage() {
         of our students in Hyderabad.
       </p>
 
-      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="card p-6 text-center">
             <div className="text-3xl font-bold text-brand">{s.value}</div>
@@ -30,6 +32,11 @@ export default function ImpactPage() {
           </div>
         ))}
       </div>
+
+      <p className="mt-6 text-sm text-ink-faint">
+        Counted from our tracking records. Our first sessions (Dec 2024) weren&apos;t fully logged,
+        so these totals are conservative.
+      </p>
     </div>
   );
 }
