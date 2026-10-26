@@ -31,7 +31,7 @@ export default async function StudentProfile({
           <div>
             <h1 className="font-mono text-xl font-semibold text-ink">{s.id}</h1>
             <p className="text-sm text-ink-soft">
-              Grade {s.gradeLevel} · {s.primaryLanguage} speaker · {centerName(s.centerId)}
+              Grade {s.gradeLevel} - {s.primaryLanguage} speaker - {centerName(s.centerId)}
             </p>
           </div>
         </div>
@@ -85,14 +85,14 @@ export default async function StudentProfile({
                     <div className="flex items-center gap-2">
                       <Chip tone={x.subject === "Math" ? "brand" : "warn"}>{x.subject}</Chip>
                       <span className="text-sm font-medium text-ink">{t?.name}</span>
-                      <span className="text-xs text-ink-faint">· weak area: {x.weakArea}</span>
+                      <span className="text-xs text-ink-faint">weak area: {x.weakArea}</span>
                     </div>
-                    <span className="text-xs text-ink-faint">{x.date} · {x.durationMinutes} min</span>
+                    <span className="text-xs text-ink-faint">{x.date} - {x.durationMinutes} min</span>
                   </div>
                   <p className="mt-1.5 text-sm text-ink-soft">{x.notes}</p>
                   <p className="mt-1 text-xs text-brand">Next step: {x.nextStep}</p>
                   <div className="mt-2 flex items-center gap-2 text-xs text-ink-faint">
-                    Engagement <ScoreBar value={x.engagement} /> · {tutorName(x.tutorId)}
+                    Engagement <ScoreBar value={x.engagement} /> - {tutorName(x.tutorId)}
                   </div>
                 </div>
               );

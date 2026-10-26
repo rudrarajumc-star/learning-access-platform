@@ -40,7 +40,7 @@ function describe(e: AnalyticsEvent): string {
   if (e.name === "lesson_start" || e.name === "lesson_complete") {
     return `${LABEL[e.name]}${e.props.id ? ` (${e.props.id})` : ""}`;
   }
-  if (e.name === "lead_submit") return `${LABEL[e.name]}${e.props.type ? ` · ${e.props.type}` : ""}`;
+  if (e.name === "lead_submit") return `${LABEL[e.name]}${e.props.type ? ` - ${e.props.type}` : ""}`;
   if (e.name === "pageview") return `viewed ${e.path}`;
   return LABEL[e.name] ?? e.name;
 }

@@ -57,7 +57,7 @@ export default function ContactForm() {
         <textarea required name="message" rows={4} className="input" placeholder="How can we help?" />
       </label>
       <button type="submit" disabled={busy} className="btn-primary w-full py-2.5">
-        {busy ? "Sending…" : "Send message"}
+        {busy ? "Sending..." : "Send message"}
       </button>
     </form>
   );

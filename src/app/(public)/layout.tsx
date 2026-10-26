@@ -53,7 +53,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <div className="flex items-center gap-2.5">
             <Logo className="h-8 w-8" />
             <span className="text-sm text-ink-soft">
-              Learning Access Initiative · learningaccessinitiative.org
+              Learning Access Initiative - learningaccessinitiative.org
             </span>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-faint">

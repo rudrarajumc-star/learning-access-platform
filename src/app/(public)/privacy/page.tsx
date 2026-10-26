@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy Policy · Learning Access Initiative" };
+export const metadata = { title: "Privacy Policy - Learning Access Initiative" };
 
 export default function PrivacyPage() {
   return (

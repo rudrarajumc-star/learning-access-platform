@@ -180,7 +180,7 @@ function Generator({
           </Field>
         </div>
         <button className="btn-primary w-full" onClick={generate} disabled={busy}>
-          {busy ? "Drafting…" : "Draft problem"}
+          {busy ? "Drafting..." : "Draft problem"}
         </button>
       </div>
     </Card>

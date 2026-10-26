@@ -133,7 +133,7 @@ export default function Progress() {
         })}
       </div>
       {earned.length === 0 && (
-        <p className="mt-3 text-sm text-ink-faint">Finish a whole subject to unlock its badge and certificate.</p>
+        <p className="mt-3 text-sm text-ink-faint">Finish a whole subject to earn its badge and certificate.</p>
       )}
 
       {cert && <Certificate subject={cert} onClose={() => setCert(null)} />}

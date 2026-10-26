@@ -8,6 +8,5 @@ npm-debug.log*
 .env*.local
 .vercel
 /.data
-/.claude
 next-env.d.ts
 tsconfig.tsbuildinfo

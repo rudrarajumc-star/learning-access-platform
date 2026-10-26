@@ -47,7 +47,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
-        <Card title="Sessions per week" className="lg:col-span-2" right={<Chip tone="good">▲ trending up</Chip>}>
+        <Card title="Sessions per week" className="lg:col-span-2" right={<Chip tone="good">trending up</Chip>}>
           <SessionsArea data={sessionsByWeek()} />
         </Card>
         <Card title="Students by center">
@@ -105,10 +105,10 @@ export default function DashboardPage() {
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm text-ink">
-                    <span className="font-medium">{a.student}</span> · {a.text}
+                    <span className="font-medium">{a.student}</span> - {a.text}
                   </div>
                   <div className="text-[11px] text-ink-faint">
-                    {a.tutor} · {a.date}
+                    {a.tutor} - {a.date}
                   </div>
                 </div>
               </div>

@@ -77,7 +77,7 @@ export default function ImpactPage() {
                   <blockquote className="flex-1 text-sm leading-relaxed text-ink">{t.quote}</blockquote>
                   <figcaption className="mt-4 border-t border-border pt-3 text-xs text-ink-faint">
                     <span className="font-semibold text-ink-soft">{t.who}</span>
-                    {t.where ? ` · ${t.where}` : ""}
+                    {t.where ? ` - ${t.where}` : ""}
                     <span className="mt-0.5 block">Translated from Telugu</span>
                   </figcaption>
                 </figure>

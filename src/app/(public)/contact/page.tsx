@@ -1,6 +1,6 @@
 import ContactForm from "./ContactForm";
 
-export const metadata = { title: "Contact · Learning Access Initiative" };
+export const metadata = { title: "Contact - Learning Access Initiative" };
 
 export default function ContactPage() {
   return (

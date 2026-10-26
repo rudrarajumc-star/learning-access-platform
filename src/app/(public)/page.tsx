@@ -64,7 +64,7 @@ export default function Home() {
           </div>
 
           <div className="rounded-lg border border-border p-5">
-            <p className="text-xs text-ink-faint">Grammar · Articles</p>
+            <p className="text-xs text-ink-faint">Grammar - Articles</p>
             <p className="mt-1 font-semibold text-ink">A, an, or the?</p>
             <p className="mt-2 text-sm text-ink-soft">
               Use <span className="font-medium text-ink">a</span> before a consonant sound and{" "}

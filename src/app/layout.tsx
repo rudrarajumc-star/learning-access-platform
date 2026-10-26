@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Learning Access Initiative - Free tutoring, lessons & videos",
-    template: "%s · Learning Access Initiative",
+    template: "%s - Learning Access Initiative",
   },
   description:
     "Free tutoring, free video lessons, in-app English & math lessons, and learning resources for multilingual students - plus the system we use to measure whether it's working.",

@@ -1,4 +1,4 @@
-export const metadata = { title: "Terms of Use · Learning Access Initiative" };
+export const metadata = { title: "Terms of Use - Learning Access Initiative" };
 
 export default function TermsPage() {
   return (

@@ -52,7 +52,7 @@ export default function RubricForm({ problemId }: { problemId: string }) {
           className="btn-primary"
           onClick={() => setSaved(true)}
         >
-          {saved ? "✓ Saved to dataset" : "Save scores"}
+          {saved ? "Saved to dataset" : "Save scores"}
         </button>
       </div>
     </div>

@@ -147,7 +147,7 @@ export function recentActivity() {
       id: s.id,
       student: s.studentId,
       tutor: tutorName(s.tutorId),
-      text: `${t?.name ?? s.subject} session · ${s.durationMinutes} min · weak area: ${s.weakArea}`,
+      text: `${t?.name ?? s.subject} session - ${s.durationMinutes} min - weak area: ${s.weakArea}`,
       date: s.date,
     };
   });

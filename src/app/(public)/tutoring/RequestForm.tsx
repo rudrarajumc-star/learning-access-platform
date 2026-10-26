@@ -77,7 +77,7 @@ export default function RequestForm() {
         <textarea name="notes" className="input" rows={3} placeholder="When they're free, what they're struggling with, anything at all." />
       </Field>
       <button type="submit" disabled={busy} className="btn-primary w-full py-2.5">
-        {busy ? "Sending…" : "Request a tutor"}
+        {busy ? "Sending..." : "Request a tutor"}
       </button>
       <p className="text-center text-xs text-ink-faint">
         Free and confidential. A parent or the student can fill this out.

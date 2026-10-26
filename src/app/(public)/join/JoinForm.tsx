@@ -52,7 +52,7 @@ export default function JoinForm() {
           <input required type="email" name="email" className="input" placeholder="you@email.com" />
         </Field>
       </div>
-      <Field label="I want to join as a…">
+      <Field label="I want to join as a...">
         <select name="role" className="input">
           <option>Volunteer tutor</option>
           <option>Learning-center partner</option>
@@ -68,10 +68,10 @@ export default function JoinForm() {
         </Field>
       </div>
       <Field label="Anything else?">
-        <textarea name="notes" className="input" rows={3} placeholder="Availability, location, why you're interested…" />
+        <textarea name="notes" className="input" rows={3} placeholder="Availability, location, why you're interested..." />
       </Field>
       <button type="submit" disabled={busy} className="btn-primary w-full py-2.5">
-        {busy ? "Sending…" : "Submit interest form"}
+        {busy ? "Sending..." : "Submit interest form"}
       </button>
     </form>
   );

@@ -123,7 +123,7 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
         <div className="md:hidden">
           <select value={id} onChange={(e) => open(e.target.value)} className="input">
             {lessons.map((l) => (
-              <option key={l.id} value={l.id}>{done.includes(l.id) ? "✓ " : ""}{l.title}</option>
+              <option key={l.id} value={l.id}>{l.title}{done.includes(l.id) ? " (done)" : ""}</option>
             ))}
           </select>
         </div>

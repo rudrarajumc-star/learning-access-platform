@@ -168,7 +168,7 @@ export default async function InsightsPage({
                 <div className="mb-1 flex items-center justify-between text-sm">
                   <span className="text-ink-soft">{step.step}</span>
                   <span className="tabular-nums text-ink-faint">
-                    {step.value.toLocaleString()} · {step.pct}%
+                    {step.value.toLocaleString()} - {step.pct}%
                   </span>
                 </div>
                 <div className="h-2.5 overflow-hidden rounded-full bg-surface-2">

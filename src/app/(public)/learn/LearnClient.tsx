@@ -29,7 +29,7 @@ const RESOURCES: Resource[] = [
   { name: "Khan Academy - Science", url: "https://www.khanacademy.org/science", cat: "Science", free: "100% free", blurb: "Biology, chemistry, physics and more, explained simply." },
   { name: "NASA Kids' Club", url: "https://www.nasa.gov/kidsclub/index.html", cat: "Science", free: "Free", blurb: "Space, games and real NASA science for curious kids." },
   { name: "National Geographic Kids", url: "https://kids.nationalgeographic.com", cat: "Science", free: "Free", blurb: "Animals, nature and the world, packed with photos and facts." },
-  { name: "StoryWeaver", url: "https://storyweaver.org.in", cat: "Free books", free: "Free · multilingual", blurb: "Thousands of children's books in Telugu, Hindi, English and 300+ languages. Made in India." },
+  { name: "StoryWeaver", url: "https://storyweaver.org.in", cat: "Free books", free: "Free - multilingual", blurb: "Thousands of children's books in Telugu, Hindi, English and 300+ languages. Made in India." },
   { name: "Open Library", url: "https://openlibrary.org", cat: "Free books", free: "Free", blurb: "Borrow millions of books for free from the Internet Archive." },
   { name: "Project Gutenberg", url: "https://www.gutenberg.org", cat: "Free books", free: "Free", blurb: "70,000+ classic books you can read or download, no cost." },
   { name: "Intl. Children's Digital Library", url: "http://en.childrenslibrary.org", cat: "Free books", free: "Free", blurb: "Children's books from around the world, in many languages." },

@@ -49,7 +49,7 @@ export default function StudentsTable({ rows }: { rows: StudentRow[] }) {
       <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
         <input
           className="input max-w-xs"
-          placeholder="Search by code or language…"
+          placeholder="Search by code or language..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -104,7 +104,7 @@ export default function StudentsTable({ rows }: { rows: StudentRow[] }) {
                     {r.improvement >= 0 ? "+" : ""}
                     {r.improvement}
                   </span>{" "}
-                  <span className="text-ink-faint">({r.baseline}→{r.current})</span>
+                  <span className="text-ink-faint">({r.baseline} to {r.current})</span>
                 </td>
                 <td className="td text-right">
                   <Link href={`/students/${r.id}`} className="text-xs font-medium text-brand hover:underline">

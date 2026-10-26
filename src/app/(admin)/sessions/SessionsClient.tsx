@@ -50,7 +50,7 @@ export default function SessionsClient({
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <input
           className="input max-w-sm"
-          placeholder="Search sessions by student, tutor, topic…"
+          placeholder="Search sessions by student, tutor, topic..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -153,7 +153,7 @@ function LogSessionModal({
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-semibold text-ink">Log tutoring session</h2>
-          <button className="text-ink-faint hover:text-ink" onClick={onClose}>✕</button>
+          <button className="text-ink-faint hover:text-ink" onClick={onClose}>Close</button>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Student">

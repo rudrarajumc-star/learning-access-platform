@@ -37,7 +37,7 @@ export default function TutoringPage() {
       <section className="mx-auto max-w-5xl px-5 py-14">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-semibold text-ink">This is for you if…</h2>
+            <h2 className="text-xl font-semibold text-ink">This is for you if...</h2>
             <ul className="mt-4 space-y-3">
               {forWho.map((line) => (
                 <li key={line} className="flex gap-3 text-ink-soft">
