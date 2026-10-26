@@ -33,7 +33,7 @@ export default function RubricForm({ problemId }: { problemId: string }) {
                     setScores((s) => ({ ...s, [c]: n }));
                     setSaved(false);
                   }}
-                  className={`h-7 w-7 rounded-md text-xs font-medium transition-colors ${
+                  className={`h-7 w-7 rounded-md text-xs font-medium ${
                     scores[c] === n
                       ? "bg-brand text-white"
                       : "bg-surface-2 text-ink-soft hover:bg-border"

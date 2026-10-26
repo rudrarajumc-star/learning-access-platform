@@ -1,8 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Reveal from "@/components/Reveal";
-import Tilt from "@/components/Tilt";
 
 type Cat = "Math" | "Reading" | "English (new speakers)" | "Science" | "Free books";
 
@@ -13,14 +11,6 @@ interface Resource {
   cat: Cat;
   free: string;
 }
-
-const catColor: Record<Cat, string> = {
-  Math: "#2d66f5",
-  Reading: "#7c5cff",
-  "English (new speakers)": "#16a578",
-  Science: "#d3860a",
-  "Free books": "#e0486a",
-};
 
 const RESOURCES: Resource[] = [
   { name: "Khan Academy - Math", url: "https://www.khanacademy.org/math", cat: "Math", free: "100% free", blurb: "Every math topic from counting to calculus, with practice and videos. Our go-to." },
@@ -64,7 +54,7 @@ export default function LearnClient() {
 
   return (
     <div>
-      <div className="sticky top-16 z-10 -mx-5 mb-8 border-b border-border bg-bg/80 px-5 py-3 backdrop-blur">
+      <div className="sticky top-16 z-10 -mx-5 mb-8 border-b border-border bg-bg px-5 py-3">
         <div className="flex flex-wrap gap-2">
           {TABS.map((t) => {
             const active = tab === t;
@@ -72,9 +62,9 @@ export default function LearnClient() {
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+                className={`rounded-md px-3.5 py-1.5 text-sm font-medium ${
                   active
-                    ? "bg-ink text-white shadow-card"
+                    ? "bg-ink text-white"
                     : "border border-border bg-surface text-ink-soft hover:border-ink/20 hover:text-ink"
                 }`}
               >
@@ -86,65 +76,22 @@ export default function LearnClient() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((r, i) => {
-          const color = catColor[r.cat];
-          return (
-            <Reveal key={r.name} delay={(i % 3) * 70}>
-              <Tilt className="h-full">
-              <a
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-5 shadow-card transition-shadow duration-300 hover:shadow-lift"
-              >
-                <span
-                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-30"
-                  style={{ background: color }}
-                />
-                <span
-                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                  style={{ background: color }}
-                />
-
-                <div className="relative flex items-center justify-between">
-                  <div
-                    className="flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold text-white"
-                    style={{ background: color }}
-                  >
-                    {r.name.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase()}
-                  </div>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[11px] font-medium"
-                    style={{ background: `${color}1a`, color }}
-                  >
-                    {r.free}
-                  </span>
-                </div>
-
-                <h3 className="relative mt-3 font-semibold text-ink">{r.name}</h3>
-                <p className="relative mt-1 flex-1 text-sm text-ink-soft">{r.blurb}</p>
-
-                <span className="relative mt-3 inline-flex items-center gap-1 text-sm font-medium" style={{ color }}>
-                  Visit site
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5"
-                  >
-                    <path d="M7 17 17 7M7 7h10v10" />
-                  </svg>
-                </span>
-              </a>
-              </Tilt>
-            </Reveal>
-          );
-        })}
+        {shown.map((r) => (
+          <a
+            key={r.name}
+            href={r.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card flex h-full flex-col p-5 hover:border-brand"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-semibold text-ink">{r.name}</h3>
+              <span className="text-xs text-ink-faint">{r.free}</span>
+            </div>
+            <p className="mt-1.5 flex-1 text-sm text-ink-soft">{r.blurb}</p>
+            <span className="mt-3 text-sm font-medium text-brand">Visit site</span>
+          </a>
+        ))}
       </div>
 
       <p className="mt-8 text-center text-xs text-ink-faint">

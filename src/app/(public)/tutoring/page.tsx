@@ -23,7 +23,6 @@ export default function TutoringPage() {
     <div>
       <section className="border-b border-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
-          <div className="text-xs font-semibold uppercase tracking-wider text-brand">Free tutoring</div>
           <h1 className="mt-2 max-w-2xl text-3xl font-bold leading-tight text-ink sm:text-4xl">
             Free tutoring, for real. No cost, no catch.
           </h1>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Reveal from "@/components/Reveal";
 import type { Video } from "@/lib/videos";
 
 export default function VideoGallery({ videos }: { videos: Video[] }) {
@@ -27,9 +26,9 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
             <button
               key={s}
               onClick={() => setSubject(s)}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+              className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${
                 subject === s
-                  ? "bg-brand text-white shadow-card"
+                  ? "bg-brand text-white "
                   : "border border-border bg-surface text-ink-soft hover:border-brand/40 hover:text-ink"
               }`}
             >
@@ -41,8 +40,8 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((v, i) => (
-          <Reveal key={v.youtubeId} delay={(i % 3) * 70}>
-            <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-card">
+          <div key={v.youtubeId}>
+            <div className="overflow-hidden rounded-xl border border-border bg-surface">
               <div className="relative aspect-video bg-ink">
                 {playing === v.youtubeId ? (
                   <iframe
@@ -55,10 +54,10 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
                 ) : (
                   <button
                     onClick={() => setPlaying(v.youtubeId)}
-                    className="group absolute inset-0 flex items-center justify-center bg-gradient-to-br from-brand/80 to-[#7c5cff]/80"
+                    className="absolute inset-0 flex items-center justify-center bg-brand"
                     aria-label={`Play ${v.title}`}
                   >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand shadow-lift transition-transform duration-300 group-hover:scale-110">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-brand">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
@@ -74,7 +73,7 @@ export default function VideoGallery({ videos }: { videos: Video[] }) {
                 <h3 className="mt-1 font-semibold text-ink">{v.title}</h3>
               </div>
             </div>
-          </Reveal>
+          </div>
         ))}
       </div>
     </div>

@@ -20,7 +20,6 @@ export default function MissionPage() {
   ];
   return (
     <div className="mx-auto max-w-3xl px-5 py-20">
-      <div className="text-xs font-semibold uppercase tracking-wider text-brand">Mission</div>
       <h1 className="mt-2 text-3xl font-bold text-ink">
         Make learning support measurable, scalable, and fair.
       </h1>

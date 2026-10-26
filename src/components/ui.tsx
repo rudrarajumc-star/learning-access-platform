@@ -29,7 +29,7 @@ export function StatCard({
   accent?: boolean;
 }) {
   return (
-    <div className="card p-4 fade-up">
+    <div className="card p-4">
       <div className="text-xs font-medium uppercase tracking-wide text-ink-faint">{label}</div>
       <div className={`mt-1.5 text-2xl font-semibold ${accent ? "text-brand" : "text-ink"}`}>
         {value}

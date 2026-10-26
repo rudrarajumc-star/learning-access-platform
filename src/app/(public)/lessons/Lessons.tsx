@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import { track } from "@/lib/analytics/client";
 import {
   CODING_LESSONS,
@@ -68,8 +67,8 @@ export default function Lessons() {
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                tab === key ? "bg-ink text-white shadow-card" : "text-ink-soft hover:text-ink"
+              className={`rounded-lg px-4 py-2 text-sm font-medium ${
+                tab === key ? "bg-ink text-white " : "text-ink-soft hover:text-ink"
               }`}
             >
               {label}
@@ -77,7 +76,7 @@ export default function Lessons() {
           ))}
         </div>
         <Link href="/progress" className="text-sm font-medium text-brand hover:underline">
-          My progress →
+          My progress
         </Link>
       </div>
 
@@ -115,7 +114,7 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
     <div>
       <div className="mb-6 flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-gradient-to-r from-brand to-[#16a578] transition-all duration-500" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
         <span className="shrink-0 text-xs font-medium text-ink-soft">{doneCount} / {lessons.length} done</span>
       </div>
@@ -136,21 +135,20 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
               <button
                 key={l.id}
                 onClick={() => open(l.id)}
-                className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm ${
                   l.id === id ? "bg-brand-soft font-medium text-brand" : "text-ink-soft hover:bg-surface-2"
                 }`}
               >
                 <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[9px] ${done.includes(l.id) ? "bg-good text-white" : "border border-border"}`}>
-                  {done.includes(l.id) ? "✓" : ""}
-                </span>
+                                  </span>
                 {l.title}
               </button>
             ))}
           </div>
         </aside>
 
-        <article key={lesson.id} className="fade-up">
-          <h2 className="text-2xl font-extrabold tracking-tight2 text-ink">{lesson.title}</h2>
+        <article key={lesson.id} className="">
+          <h2 className="text-2xl font-bold tracking-tight2 text-ink">{lesson.title}</h2>
           <p className="mt-1 text-ink-soft">{lesson.summary}</p>
 
           <div className="mt-6 space-y-7">
@@ -161,7 +159,7 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
                 {s.examples && (
                   <ul className="mt-3 space-y-1.5 rounded-xl border border-border bg-surface-2/50 p-4">
                     {s.examples.map((ex, i) => (
-                      <li key={i} className="text-sm text-ink"><span className="mr-2 text-brand">›</span>{ex}</li>
+                      <li key={i} className="text-sm text-ink">{ex}</li>
                     ))}
                   </ul>
                 )}
@@ -170,7 +168,7 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
           </div>
 
           {lesson.practice && lesson.practice.length > 0 && (
-            <div className="mt-8 rounded-2xl border border-border bg-surface p-5 shadow-card">
+            <div className="mt-8 rounded-2xl border border-border bg-surface p-5">
               <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-faint">Try it</h3>
               <div className="mt-3 space-y-3">
                 {lesson.practice.map((p, i) => (
@@ -193,10 +191,10 @@ function LessonReader({ lessons, heading }: { lessons: EnglishLesson[]; heading:
               }}
               className={isDone ? "btn-ghost" : "btn-primary"}
             >
-              {isDone ? "✓ Completed" : "Mark complete"}
+              {isDone ? "Completed" : "Mark complete"}
             </button>
             {next && (
-              <button onClick={() => go(next.id)} className="btn-ghost">Next: {next.title} →</button>
+              <button onClick={() => go(next.id)} className="btn-ghost">Next: {next.title}</button>
             )}
           </div>
         </article>
@@ -216,7 +214,7 @@ function LessonQuiz({ lessonId, questions }: { lessonId: string; questions: Quiz
   }, [allDone, lessonId, score, questions.length]);
 
   return (
-    <div className="mt-6 rounded-2xl border border-border bg-surface p-5 shadow-card">
+    <div className="mt-6 rounded-2xl border border-border bg-surface p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-faint">Quick quiz</h3>
         {allDone && (
@@ -245,10 +243,10 @@ function LessonQuiz({ lessonId, questions }: { lessonId: string; questions: Quiz
                       key={ci}
                       disabled={picked !== null}
                       onClick={() => setPicks((p) => p.map((x, i) => (i === qi ? ci : x)))}
-                      className={`rounded-lg border px-3 py-2 text-left text-sm transition-all duration-200 ${cls}`}
+                      className={`rounded-lg border px-3 py-2 text-left text-sm ${cls}`}
                     >
-                      {picked !== null && ci === q.answer ? "✓ " : picked === ci && ci !== q.answer ? "✕ " : ""}
                       {c}
+                      {picked !== null && ci === q.answer ? " (correct)" : picked === ci && ci !== q.answer ? " (your answer)" : ""}
                     </button>
                   );
                 })}
@@ -283,7 +281,7 @@ function BandView({ bands }: { bands: GradeBand[] }) {
     <div>
       <div className="mb-6 flex items-center gap-3">
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
-          <div className="h-full rounded-full bg-gradient-to-r from-brand to-[#16a578] transition-all duration-500" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
         <span className="shrink-0 text-xs font-medium text-ink-soft">{doneCount} / {allIds.length} topics done</span>
       </div>
@@ -297,7 +295,7 @@ function BandView({ bands }: { bands: GradeBand[] }) {
               setBandId(b.id);
               track("lesson_start", { id: b.id });
             }}
-            className={`rounded-xl border px-4 py-2 text-left transition-all duration-200 ${
+            className={`rounded-xl border px-4 py-2 text-left ${
               b.id === bandId ? "border-brand bg-brand-soft" : "border-border bg-surface hover:border-brand/40"
             }`}
           >
@@ -307,10 +305,10 @@ function BandView({ bands }: { bands: GradeBand[] }) {
         ))}
       </div>
 
-      <div key={band.id} className="fade-up">
+      <div key={band.id} className="">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface-2/50 px-4 py-3">
           <span className="text-sm text-ink-soft">Following the <span className="font-medium text-ink">{band.book}</span> syllabus.</span>
-          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand hover:underline">Free NCERT books →</a>
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-brand hover:underline">Free NCERT books</a>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -318,8 +316,8 @@ function BandView({ bands }: { bands: GradeBand[] }) {
             const tid = `${band.id}::${i}`;
             const tdone = done.includes(tid);
             return (
-              <Reveal key={t.title} delay={(i % 2) * 70}>
-                <div className="flex h-full flex-col rounded-xl border border-border bg-surface p-5 shadow-card">
+              <div key={t.title}>
+                <div className="flex h-full flex-col rounded-xl border border-border bg-surface p-5">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold text-ink">{t.title}</h3>
                     <button
@@ -327,11 +325,11 @@ function BandView({ bands }: { bands: GradeBand[] }) {
                         toggle(tid);
                         if (!tdone) track("lesson_complete", { id: tid });
                       }}
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                      className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-medium ${
                         tdone ? "bg-good text-white" : "border border-border text-ink-faint hover:text-ink"
                       }`}
                     >
-                      {tdone ? "✓ Done" : "Mark done"}
+                      {tdone ? "Done" : "Mark done"}
                     </button>
                   </div>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">{t.explanation}</p>
@@ -345,7 +343,7 @@ function BandView({ bands }: { bands: GradeBand[] }) {
                     </details>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             );
           })}
         </div>

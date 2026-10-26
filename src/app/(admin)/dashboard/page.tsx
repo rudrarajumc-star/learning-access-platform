@@ -37,7 +37,7 @@ export default function DashboardPage() {
         <StatCard label="Active students" value={k.activeStudents} sub={`${k.totalStudents} total reached`} accent />
         <StatCard label="Tutoring sessions" value={k.totalSessions.toLocaleString()} sub="last 14 weeks" />
         <StatCard label="Tutoring hours" value={k.totalHours.toLocaleString()} sub="logged & verified" />
-        <StatCard label="Avg. improvement" value={`+${k.avgImprovement}`} sub="points, baseline → current" />
+        <StatCard label="Avg. improvement" value={`+${k.avgImprovement}`} sub="points, baseline to current" />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label="Active tutors" value={k.activeTutors} />
@@ -72,14 +72,14 @@ export default function DashboardPage() {
         <Card
           title="AI problem quality by prompt"
           className="lg:col-span-2"
-          right={<Link href="/research-scores" className="text-xs font-medium text-brand hover:underline">Research →</Link>}
+          right={<Link href="/research-scores" className="text-xs font-medium text-brand hover:underline">Research</Link>}
         >
           <ConditionBar data={promptConditionStats()} />
         </Card>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Top weak topics" right={<Link href="/topics" className="text-xs font-medium text-brand hover:underline">All topics →</Link>}>
+        <Card title="Top weak topics" right={<Link href="/topics" className="text-xs font-medium text-brand hover:underline">All topics</Link>}>
           <div className="space-y-2.5">
             {weak.map((w) => (
               <div key={w.topicId} className="flex items-center justify-between">
@@ -96,7 +96,7 @@ export default function DashboardPage() {
           </div>
         </Card>
 
-        <Card title="Recent activity" right={<Link href="/sessions" className="text-xs font-medium text-brand hover:underline">All sessions →</Link>}>
+        <Card title="Recent activity" right={<Link href="/sessions" className="text-xs font-medium text-brand hover:underline">All sessions</Link>}>
           <div className="space-y-3">
             {activity.map((a) => (
               <div key={a.id} className="flex items-start gap-3">

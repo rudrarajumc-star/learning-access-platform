@@ -13,9 +13,8 @@ export default function PublicNav({ items }: { items: { href: string; label: str
           <Link
             key={it.href}
             href={it.href}
-            data-active={active}
-            className={`navlink text-sm transition-colors ${
-              active ? "font-medium text-ink" : "text-ink-soft hover:text-ink"
+            className={`text-sm ${
+              active ? "font-medium text-ink underline decoration-brand decoration-2 underline-offset-8" : "text-ink-soft hover:text-ink"
             }`}
           >
             {it.label}

@@ -79,7 +79,7 @@ export default function InsightsLive({ initial, demo = false }: { initial: Analy
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-ink-faint">
           <span className="relative flex h-2 w-2">
-            <span className="live-dot h-2 w-2 rounded-full" style={{ background: live ? "#16a578" : "#9aa6bf" }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: live ? "#16a578" : "#9aa6bf" }} />
           </span>
           {live ? "Live" : "Paused"}
         </div>

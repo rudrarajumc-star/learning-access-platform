@@ -54,8 +54,7 @@ export default function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="text-xs font-semibold uppercase tracking-wider text-brand">FAQ</div>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight2 text-ink">Questions, answered.</h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight2 text-ink">Questions, answered.</h1>
       <p className="mt-3 text-ink-soft">
         The things people usually ask before signing up. Something else on your mind?{" "}
         <Link href="/contact" className="font-medium text-brand hover:underline">Ask us directly.</Link>
@@ -66,7 +65,8 @@ export default function FaqPage() {
           <details key={f.q} className="card group p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
               <span className="font-semibold text-ink">{f.q}</span>
-              <span className="shrink-0 text-ink-faint transition-transform duration-200 group-open:rotate-45">+</span>
+              <span className="shrink-0 text-ink-faint group-open:hidden">+</span>
+              <span className="hidden shrink-0 text-ink-faint group-open:inline">-</span>
             </summary>
             <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
           </details>

@@ -30,7 +30,7 @@ export default function Sidebar() {
                   <Link
                     key={it.href}
                     href={it.href}
-                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors ${
+                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm ${
                       active
                         ? "bg-brand-soft font-medium text-brand"
                         : "text-ink-soft hover:bg-surface-2"

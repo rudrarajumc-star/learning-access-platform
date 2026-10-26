@@ -163,7 +163,7 @@ export default async function InsightsPage({
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Card title="From visit to tutor request">
           <div className="space-y-3">
-            {insights.funnel.map((step, i) => (
+            {insights.funnel.map((step) => (
               <div key={step.step}>
                 <div className="mb-1 flex items-center justify-between text-sm">
                   <span className="text-ink-soft">{step.step}</span>
@@ -176,7 +176,7 @@ export default async function InsightsPage({
                     className="h-full rounded-full"
                     style={{
                       width: `${Math.max(step.pct, 2)}%`,
-                      background: `linear-gradient(90deg, ${DONUT_PALETTE[i % DONUT_PALETTE.length]}, ${DONUT_PALETTE[(i + 1) % DONUT_PALETTE.length]})`,
+                      background: DONUT_PALETTE[0],
                     }}
                   />
                 </div>

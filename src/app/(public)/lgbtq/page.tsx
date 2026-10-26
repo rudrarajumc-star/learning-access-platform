@@ -59,7 +59,6 @@ export default function LgbtqPage() {
     <div>
       <section className="border-b border-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
-          <div className="text-xs font-semibold uppercase tracking-wider text-brand">LGBTQ+ support</div>
           <h1 className="mt-2 text-3xl font-bold leading-tight text-ink sm:text-4xl">
             You belong here.
           </h1>

@@ -3,8 +3,7 @@ export const metadata = { title: "Privacy Policy · Learning Access Initiative" 
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16">
-      <div className="text-xs font-semibold uppercase tracking-wider text-brand">Privacy</div>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight2 text-ink">Privacy Policy</h1>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight2 text-ink">Privacy Policy</h1>
       <p className="mt-2 text-sm text-ink-faint">Last updated: June 28, 2026</p>
 
       <div className="mt-4 rounded-xl border border-[#f3d9a8] bg-[#fdf6e7] p-4 text-sm text-ink-soft">

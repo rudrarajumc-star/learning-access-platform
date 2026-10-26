@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata = {
@@ -39,8 +38,7 @@ export default function ImpactPage() {
     <div>
       <section className="border-b border-border">
         <div className="mx-auto max-w-5xl px-5 py-16">
-          <div className="text-xs font-semibold uppercase tracking-wider text-brand">Impact</div>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight2 text-ink sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight2 text-ink sm:text-4xl">
             Our reach so far.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -54,12 +52,12 @@ export default function ImpactPage() {
         <h2 className="text-xl font-semibold text-ink">By the numbers</h2>
         <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={(i % 3) * 70}>
+            <div key={s.label}>
               <div className="card p-6 text-center">
                 <div className="text-3xl font-bold text-brand">{s.value}</div>
                 <div className="mt-1 text-sm text-ink-soft">{s.label}</div>
               </div>
-            </Reveal>
+            </div>
           ))}
         </div>
         <p className="mt-5 text-sm text-ink-faint">
@@ -73,7 +71,7 @@ export default function ImpactPage() {
           <h2 className="text-xl font-semibold text-ink">What families and students say</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {testimonials.map((t, i) => (
-              <Reveal key={t.who} delay={i * 90}>
+              <div key={t.who}>
                 <figure className="card flex h-full flex-col p-6">
                   <div className="text-2xl text-brand">&ldquo;</div>
                   <blockquote className="flex-1 text-sm leading-relaxed text-ink">{t.quote}</blockquote>
@@ -83,7 +81,7 @@ export default function ImpactPage() {
                     <span className="mt-0.5 block">Translated from Telugu</span>
                   </figcaption>
                 </figure>
-              </Reveal>
+              </div>
             ))}
           </div>
           <p className="mt-4 text-xs text-ink-faint">
@@ -96,7 +94,7 @@ export default function ImpactPage() {
       <section className="mx-auto max-w-5xl px-5 py-14 text-center">
         <h2 className="text-xl font-semibold text-ink">Want to be one of the next?</h2>
         <div className="mt-5 flex justify-center gap-3">
-          <Link href="/tutoring" className="btn-primary shine px-5 py-2.5 text-base">Get free tutoring</Link>
+          <Link href="/tutoring" className="btn-primary px-5 py-2.5 text-base">Get free tutoring</Link>
           <Link href="/join" className="btn-ghost px-5 py-2.5 text-base">Volunteer</Link>
         </div>
       </section>

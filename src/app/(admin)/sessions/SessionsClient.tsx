@@ -146,9 +146,9 @@ function LogSessionModal({
   const subject = topics.find((t) => t.name === form.topic)?.subject ?? "Math";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/30 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/30 p-4" onClick={onClose}>
       <div
-        className="card w-full max-w-lg p-5 fade-up"
+        className="card w-full max-w-lg p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">

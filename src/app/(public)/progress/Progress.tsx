@@ -47,7 +47,7 @@ export default function Progress() {
   const earned = stats.filter((s) => s.pct === 100);
 
   if (!mounted) {
-    return <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface-2/40" />;
+    return <div className="h-64 rounded-2xl border border-border bg-surface-2/40" />;
   }
 
   return (
@@ -56,13 +56,13 @@ export default function Progress() {
         <div className="relative">
           <Ring pct={overall} color="#2d66f5" size={140} stroke={12} />
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-3xl font-extrabold text-ink">{overall}%</span>
+            <span className="text-3xl font-bold text-ink">{overall}%</span>
             <span className="text-xs text-ink-faint">{grandDone}/{grandTotal}</span>
           </div>
         </div>
         <div className="text-center sm:text-left">
           <h2 className="text-xl font-bold text-ink">
-            {overall === 0 ? "Let's get started" : overall === 100 ? "You finished everything! 🎉" : "Keep going - you've got this"}
+            {overall === 0 ? "Let's get started" : overall === 100 ? "You finished everything" : "Keep going"}
           </h2>
           <p className="mt-1 max-w-md text-ink-soft">
             This is everything you&apos;ve completed across all five subjects. It&apos;s saved on this
@@ -98,11 +98,11 @@ export default function Progress() {
               <div className="text-sm text-ink-soft">{s.completed} of {s.total} done</div>
               {s.pct === 100 ? (
                 <button onClick={() => setCert(s.key)} className="mt-1 text-sm font-medium text-good hover:underline">
-                  🏅 View certificate
+                  View certificate
                 </button>
               ) : (
                 <Link href="/lessons" className="mt-1 inline-block text-sm font-medium text-brand hover:underline">
-                  Keep going →
+                  Keep going
                 </Link>
               )}
             </div>
@@ -117,15 +117,15 @@ export default function Progress() {
             <button
               key={s.key}
               onClick={() => got && setCert(s.key)}
-              className={`flex w-28 flex-col items-center gap-2 rounded-xl border p-4 text-center transition-all ${
-                got ? "border-border bg-surface shadow-card hover:-translate-y-1 hover:shadow-lift" : "border-dashed border-border bg-surface-2/40"
+              className={`flex w-28 flex-col items-center gap-2 rounded-xl border p-4 text-center ${
+                got ? "border-border bg-surface" : "border-dashed border-border bg-surface-2/40"
               }`}
             >
               <span
-                className={`flex h-12 w-12 items-center justify-center rounded-full text-2xl ${got ? "" : "grayscale opacity-40"}`}
+                className={`flex h-12 w-12 items-center justify-center rounded-full text-[10px] font-semibold uppercase ${got ? "text-ink" : "text-ink-faint"}`}
                 style={got ? { background: `${s.color}1a` } : undefined}
               >
-                {got ? "🏅" : "🔒"}
+                {got ? "Earned" : "Locked"}
               </span>
               <span className={`text-xs font-medium ${got ? "text-ink" : "text-ink-faint"}`}>{s.key}</span>
             </button>
@@ -157,7 +157,6 @@ function Ring({ pct, color, size, stroke }: { pct: number; color: string; size: 
         strokeLinecap="round"
         strokeDasharray={c}
         strokeDashoffset={c - (c * pct) / 100}
-        style={{ transition: "stroke-dashoffset 1s cubic-bezier(.16,1,.3,1)" }}
       />
     </svg>
   );
@@ -166,13 +165,13 @@ function Ring({ pct, color, size, stroke }: { pct: number; color: string; size: 
 function Certificate({ subject, onClose }: { subject: string; onClose: () => void }) {
   const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4" onClick={onClose}>
       <div className="w-full max-w-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="cert-print rounded-2xl border-4 border-double border-brand/40 bg-surface p-8 text-center shadow-lift">
+        <div className="cert-print rounded-2xl border-4 border-double border-brand/40 bg-surface p-8 text-center">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-base font-bold text-white">LA</div>
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Certificate of Completion</div>
           <p className="mt-4 text-sm text-ink-soft">This certifies that a learner has completed all lessons in</p>
-          <h2 className="mt-1 text-3xl font-extrabold tracking-tight2 text-ink">{subject}</h2>
+          <h2 className="mt-1 text-3xl font-bold tracking-tight2 text-ink">{subject}</h2>
           <p className="mt-3 text-sm text-ink-soft">on the Learning Access Initiative platform.</p>
           <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-left text-xs text-ink-faint">
             <span>Awarded {date}</span>

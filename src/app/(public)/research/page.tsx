@@ -8,7 +8,6 @@ export default function PublicResearchPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-20">
-      <div className="text-xs font-semibold uppercase tracking-wider text-brand">Research</div>
       <h1 className="mt-2 text-3xl font-bold text-ink">Beyond Student Labels</h1>
       <p className="mt-3 text-lg text-ink-soft">
         Does AI generate different-quality practice problems depending on how we describe the
@@ -54,7 +53,7 @@ export default function PublicResearchPage() {
       <div className="mt-8 rounded-xl border border-border bg-surface p-5 text-sm text-ink-soft">
         Want the full methodology and dataset?{" "}
         <Link href="/dashboard" className="font-medium text-brand hover:underline">
-          Explore the live research workspace →
+          Explore the live research workspace
         </Link>
       </div>
     </div>

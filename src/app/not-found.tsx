@@ -8,7 +8,7 @@ export default function NotFound() {
         <Logo className="h-8 w-8" />
         <span className="font-semibold text-ink">Learning Access</span>
       </Link>
-      <div className="text-6xl font-extrabold tracking-tight2 text-brand">404</div>
+      <div className="text-6xl font-bold tracking-tight2 text-brand">404</div>
       <h1 className="mt-3 text-2xl font-bold text-ink">We couldn&apos;t find that page.</h1>
       <p className="mt-2 max-w-sm text-ink-soft">
         It may have moved, or the link might be a little off. Let&apos;s get you back on track.

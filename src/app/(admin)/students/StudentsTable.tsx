@@ -108,7 +108,7 @@ export default function StudentsTable({ rows }: { rows: StudentRow[] }) {
                 </td>
                 <td className="td text-right">
                   <Link href={`/students/${r.id}`} className="text-xs font-medium text-brand hover:underline">
-                    View →
+                    View
                   </Link>
                 </td>
               </tr>
