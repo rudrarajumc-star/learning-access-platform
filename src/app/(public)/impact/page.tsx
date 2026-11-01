@@ -3,7 +3,7 @@ import { SITE_STATS } from "@/lib/siteStats";
 
 export const metadata = {
   title: "Impact",
-  description: "Our reach so far - students, sessions delivered, tutor and student hours, towns, and what families say.",
+  description: "Our reach so far - students, sessions delivered, tutor and student hours, sites, and what families say.",
 };
 
 const testimonials = [
@@ -31,7 +31,7 @@ export default function ImpactPage() {
     { value: `${SITE_STATS.sessions.toLocaleString()}+`, label: "Sessions delivered" },
     { value: SITE_STATS.tutorHours.toLocaleString(), label: "Tutor hours" },
     { value: `${SITE_STATS.studentHours.toLocaleString()}+`, label: "Student hours" },
-    { value: SITE_STATS.towns, label: "Towns" },
+    { value: SITE_STATS.sites, label: "Sites at peak" },
   ];
 
   return (
@@ -42,7 +42,7 @@ export default function ImpactPage() {
             Our reach so far.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Free tutoring, in students&apos; own languages, across {SITE_STATS.towns} towns - with
+            Free tutoring, in students&apos; own languages, at {SITE_STATS.sites} sites at peak, with
             most of our students in Hyderabad.
           </p>
         </div>

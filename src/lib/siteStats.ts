@@ -4,5 +4,5 @@ export const SITE_STATS = {
   sessions: 1660,
   tutorHours: 2945,
   studentHours: 6400,
-  towns: 4,
+  sites: 4,
 };

@@ -27,8 +27,8 @@ export default function Home() {
             Tutoring that reaches multilingual students.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-ink-soft">
-            We run free tutoring across four towns, one-on-one and in the language that&apos;s
-            easiest for each student. No cost, no catch.
+            We run free tutoring, one-on-one and in the language that&apos;s easiest for each
+            student, at 4 sites at peak. No cost, no catch.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/tutoring" className="btn-primary px-5 py-2.5 text-base">Get free tutoring</Link>

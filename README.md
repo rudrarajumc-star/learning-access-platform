@@ -7,7 +7,7 @@ for tracking sessions.
 It started as a spreadsheet of every kid I tutored. It got messy fast.
 
 **Reach so far:** 440 students signed up, 348 attended, 1,660+ sessions, 2,945 tutor hours,
-6,400+ student hours, across 4 towns, most of them in Hyderabad.
+6,400+ student hours, at peak 4 sites, with most students in Hyderabad.
 
 ## What's here
 
